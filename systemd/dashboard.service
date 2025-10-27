@@ -1,0 +1,17 @@
+[Unit]
+Description=Grafana Kiosk Browser
+Wants=graphical.target network-online.target
+After=graphical.target network-online.target
+
+[Service]
+User=pi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+EnvironmentFile=/home/pi/.grafana-kiosk.env
+ExecStart=/home/pi/start-dashboard.sh
+Restart=always
+RestartSec=10
+TimeoutStartSec=60
+
+[Install]
+WantedBy=graphical.target

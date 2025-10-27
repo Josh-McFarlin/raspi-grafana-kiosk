@@ -1,0 +1,13 @@
+# Prefer running scripts/install-watchdog.sh (this template remains for manual edits).
+# Render with your .grafana-kiosk.env:
+#   set -a; source /home/pi/.grafana-kiosk.env; set +a
+#   GRAFANA_HOST="${GRAFANA_URL#*://}"; GRAFANA_HOST="${GRAFANA_HOST%%/*}"
+#   envsubst < watchdog/watchdog.conf.snippet
+
+# Add these lines to /etc/watchdog.conf (choose your network targets):
+ping = 192.168.1.1
+ping = ${GRAFANA_HOST}
+
+# Optional tuning (read watchdog docs before editing):
+# interval = 10
+# max-load-1 = 24

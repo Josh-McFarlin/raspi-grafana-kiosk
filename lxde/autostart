@@ -1,0 +1,9 @@
+@xset s off
+@xset -dpms
+@xset s noblank
+
+# Hide the cursor after 0.5s of inactivity
+@unclutter -idle 0.5 -root
+
+# Safety: if systemd hasn't started it yet, kick off the script
+@bash -lc "pgrep -f start-dashboard.sh >/dev/null || /home/pi/start-dashboard.sh >/dev/null 2>&1 &"
